@@ -1,0 +1,172 @@
+import React, { useState, useEffect } from 'react';
+const motion = window.Motion?.motion || { div: 'div', button: 'button', h1: 'h1', p: 'p', span: 'span', a: 'a', section: 'section', header: 'header', nav: 'nav', footer: 'footer' };
+
+const DentalClinicApp = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    // Simulated fetch from the implemented API endpoints
+    const fetchData = async () => {
+      try {
+        const response = await fetch('/api/projects');
+        const data = await response.json();
+        setProjects(data);
+      } catch (err) {
+        console.error("Error loading dashboard data:", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const fadeIn = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+  const stagger = { visible: { transition: { staggerChildren: 0.2 } } };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-white/20">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="text-2xl font-bold tracking-tight text-teal-600">DENTALPRO</div>
+          <div className="hidden md:flex gap-8 font-medium text-slate-600">
+            {['Services', 'Dashboard', 'About'].map((link) => (
+              <a key={link} onClick={() => setActiveTab(link.toLowerCase())} className="cursor-pointer hover:text-teal-600 transition-colors">{link}</a>
+            ))}
+          </div>
+          <button className="bg-slate-900 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-teal-700 transition-all">Book Now</button>
+        </div>
+      </nav>
+
+      <main className="pt-32 pb-24">
+        {activeTab === 'dashboard' ? (
+          <div className="max-w-5xl mx-auto px-6">
+            <h2 className="text-3xl font-bold mb-8">Patient Management Dashboard</h2>
+            <div className="grid gap-6">
+              {projects.map((project) => (
+                <div key={project.project_id} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-xl font-bold">{project.title}</h3>
+                    <span className="text-sm bg-teal-100 text-teal-700 px-3 py-1 rounded-full">{project.progress_percentage}% Complete</span>
+                  </div>
+                  <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                    <div className="bg-teal-600 h-full" style={{ width: `${project.progress_percentage}%` }}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <header className="px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-teal-100">
+                <span>Premium Dental Care</span>
+              </div>
+              <h1 className="text-6xl md:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                A Healthier Smile <br />
+                <span className="text-teal-600">Starts Here.</span>
+              </h1>
+              <p className="text-xl text-slate-600 max-w-lg">Advanced dental treatments in a comfortable, modern environment. Schedule your visit today.</p>
+              <div className="flex gap-4">
+                <button className="bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-teal-700 transition">Schedule Consultation</button>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="w-full h-[500px] bg-slate-200 rounded-[2rem] flex items-center justify-center text-slate-400 font-bold text-xl">Clinic Interior</div>
+            </div>
+          </header>
+        )}
+      </main>
+
+      <footer className="py-12 text-center text-slate-400 border-t border-slate-200">
+        <p>&copy; {new Date().getFullYear()} DENTALPRO. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default DentalClinicApp;
+import React, { useState, useEffect } from 'react';
+const motion = window.Motion?.motion || { div: 'div', button: 'button', h1: 'h1', p: 'p', span: 'span', a: 'a', section: 'section', header: 'header', nav: 'nav', footer: 'footer' };
+
+const DentalClinicApp = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    // Simulated fetch from the implemented API endpoints
+    const fetchData = async () => {
+      try {
+        const response = await fetch('/api/projects');
+        const data = await response.json();
+        setProjects(data);
+      } catch (err) {
+        console.error("Error loading dashboard data:", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const fadeIn = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+  const stagger = { visible: { transition: { staggerChildren: 0.2 } } };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-white/20">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="text-2xl font-bold tracking-tight text-teal-600">DENTALPRO</div>
+          <div className="hidden md:flex gap-8 font-medium text-slate-600">
+            {['Services', 'Dashboard', 'About'].map((link) => (
+              <a key={link} onClick={() => setActiveTab(link.toLowerCase())} className="cursor-pointer hover:text-teal-600 transition-colors">{link}</a>
+            ))}
+          </div>
+          <button className="bg-slate-900 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-teal-700 transition-all">Book Now</button>
+        </div>
+      </nav>
+
+      <main className="pt-32 pb-24">
+        {activeTab === 'dashboard' ? (
+          <div className="max-w-5xl mx-auto px-6">
+            <h2 className="text-3xl font-bold mb-8">Patient Management Dashboard</h2>
+            <div className="grid gap-6">
+              {projects.map((project) => (
+                <div key={project.project_id} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-xl font-bold">{project.title}</h3>
+                    <span className="text-sm bg-teal-100 text-teal-700 px-3 py-1 rounded-full">{project.progress_percentage}% Complete</span>
+                  </div>
+                  <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                    <div className="bg-teal-600 h-full" style={{ width: `${project.progress_percentage}%` }}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <header className="px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-teal-100">
+                <span>Premium Dental Care</span>
+              </div>
+              <h1 className="text-6xl md:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                A Healthier Smile <br />
+                <span className="text-teal-600">Starts Here.</span>
+              </h1>
+              <p className="text-xl text-slate-600 max-w-lg">Advanced dental treatments in a comfortable, modern environment. Schedule your visit today.</p>
+              <div className="flex gap-4">
+                <button className="bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-teal-700 transition">Schedule Consultation</button>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="w-full h-[500px] bg-slate-200 rounded-[2rem] flex items-center justify-center text-slate-400 font-bold text-xl">Clinic Interior</div>
+            </div>
+          </header>
+        )}
+      </main>
+
+      <footer className="py-12 text-center text-slate-400 border-t border-slate-200">
+        <p>&copy; {new Date().getFullYear()} DENTALPRO. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default DentalClinicApp;
